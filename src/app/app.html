@@ -1,0 +1,26 @@
+<nav class="navbar">
+  <div class="nav-inner">
+    <a routerLink="/rdv" class="brand">🦷 DentalCare</a>
+
+    <div class="nav-links">
+      <a routerLink="/rdv" routerLinkActive="active">Rendez-vous</a>
+      <a routerLink="/patients" routerLinkActive="active">Patients</a>
+      <a routerLink="/documents" routerLinkActive="active">Documents</a>
+    </div>
+
+    <div class="nav-user">
+      <span class="nav-date">{{ today | date:'dd/MM/yyyy' }}</span>
+      <ng-container *ngIf="authService.getCurrentUser() as user; else notLogged">
+        <span class="user-pill">{{ user.username }} ({{ user.role }})</span>
+        <button class="btn btn-secondary btn-sm" (click)="logout()">Déconnexion</button>
+      </ng-container>
+      <ng-template #notLogged>
+        <a routerLink="/login" class="btn btn-secondary btn-sm">Connexion</a>
+      </ng-template>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,59 @@
+<div class="page-header">
+  <h2>📄 Mes Documents Médicaux ({{ documents.length }})</h2>
+</div>
+
+<div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+<div *ngIf="successMessage" class="alert-success">{{ successMessage }}</div>
+
+<div class="card">
+  <h3 style="margin-top: 0;">Uploader un document</h3>
+  <form [formGroup]="docForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="docPatient">Nom d'utilisateur du patient</label>
+      <input id="docPatient" type="text" class="form-control" formControlName="patientUsername">
+      <div class="error-text" *ngIf="docForm.get('patientUsername')?.touched && docForm.get('patientUsername')?.invalid">
+        Nom d'utilisateur requis.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="docType">Type de document</label>
+      <select id="docType" class="form-control" formControlName="typeDoc">
+        <option *ngFor="let t of typesDocuments" [value]="t">{{ t }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="fileInput">Choisir un fichier (ou saisir le nom ci-dessous)</label>
+      <input id="fileInput" type="file" class="form-control" (change)="onFileSelected($event)">
+    </div>
+
+    <div class="form-group">
+      <label for="nomFichier">Nom du fichier</label>
+      <input id="nomFichier" type="text" class="form-control" formControlName="nomFichier" placeholder="ex: ordonnance.pdf">
+      <div class="error-text" *ngIf="docForm.get('nomFichier')?.touched && docForm.get('nomFichier')?.invalid">
+        Le nom du fichier est obligatoire.
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Uploader le document</button>
+  </form>
+</div>
+
+<div *ngIf="loading" class="card">Chargement des documents...</div>
+
+<div *ngIf="!loading && documents.length === 0" class="card empty-state">
+  Aucun document uploadé.
+</div>
+
+<div *ngFor="let doc of documents" class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+    <div>
+      <div style="font-weight: 700;">📄 {{ doc.nomFichier }}</div>
+      <div style="color: #475569; font-size: 13px; margin-top: 4px;">
+        👤 {{ doc.patientUsername }} • 🏷️ {{ doc.typeDoc }} • 🕐 {{ doc.dateUpload }}
+      </div>
+    </div>
+    <button class="btn btn-danger btn-sm" (click)="onDelete(doc.id)">Supprimer</button>
+  </div>
+</div>

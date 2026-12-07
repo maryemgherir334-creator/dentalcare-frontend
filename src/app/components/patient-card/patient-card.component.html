@@ -1,0 +1,19 @@
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+    <div>
+      <div style="font-weight: 700; font-size: 16px;">
+        👤 {{ patient.fname }} {{ patient.lname | uppercase }}
+      </div>
+      <div style="color: #64748b; font-size: 13px; margin-top: 4px;">
+        Identifiant : <strong>{{ patient.username }}</strong> • CIN : {{ patient.cin }}
+        <span *ngIf="patient.dateNaissance"> • Né(e) le : {{ patient.dateNaissance | date:'dd/MM/yyyy' }}</span>
+      </div>
+    </div>
+
+    <div class="actions-row" style="margin-top: 0;">
+      <a [routerLink]="['/patients', patient.cin]" class="btn btn-secondary btn-sm">Détails</a>
+      <a [routerLink]="['/patients/edit', patient.cin]" class="btn btn-secondary btn-sm">Modifier</a>
+      <button class="btn btn-danger btn-sm" (click)="onDelete()">Supprimer</button>
+    </div>
+  </div>
+</div>

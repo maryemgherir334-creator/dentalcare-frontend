@@ -1,0 +1,21 @@
+<div class="page-header">
+  <h2>Détails du Patient</h2>
+  <a routerLink="/patients" class="btn btn-secondary">← Retour</a>
+</div>
+
+<div *ngIf="loading" class="card">Chargement...</div>
+<div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+
+<div *ngIf="!loading && patient" class="card">
+  <p><strong>CIN :</strong> {{ patient.cin }}</p>
+  <p><strong>Prénom :</strong> {{ patient.fname }}</p>
+  <p><strong>Nom :</strong> {{ patient.lname | uppercase }}</p>
+  <p *ngIf="patient.dateNaissance"><strong>Date de naissance :</strong> {{ patient.dateNaissance | date:'dd/MM/yyyy' }}</p>
+  <p><strong>Nom d'utilisateur :</strong> {{ patient.username | lowercase }}</p>
+  <p><strong>Rôle :</strong> {{ patient.role }}</p>
+
+  <div class="actions-row">
+    <a [routerLink]="['/patients/edit', patient.cin]" class="btn btn-primary">Modifier</a>
+    <button class="btn btn-danger" (click)="supprimer()">Supprimer</button>
+  </div>
+</div>

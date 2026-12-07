@@ -1,0 +1,28 @@
+<div class="page-header">
+  <h2>👥 Liste des Patients ({{ filteredPatients.length }})</h2>
+  <a routerLink="/patients/add" class="btn btn-primary">+ Ajouter un patient</a>
+</div>
+
+<div class="card">
+  <input
+    type="text"
+    class="form-control"
+    [(ngModel)]="searchTerm"
+    placeholder="Rechercher par prénom, nom, CIN ou username..."
+  >
+</div>
+
+<div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+<div *ngIf="successMessage" class="alert-success">{{ successMessage }}</div>
+
+<div *ngIf="loading" class="card">Chargement des patients...</div>
+
+<div *ngIf="!loading && filteredPatients.length === 0" class="card empty-state">
+  Aucun patient trouvé.
+</div>
+
+<app-patient-card
+  *ngFor="let p of filteredPatients"
+  [patient]="p"
+  (deletePatient)="onDeletePatient($event)"
+></app-patient-card>

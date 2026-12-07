@@ -1,0 +1,62 @@
+<div class="page-header">
+  <h2>{{ isEditMode ? '✏️ Modifier un patient' : '➕ Ajouter un patient' }}</h2>
+  <a routerLink="/patients" class="btn btn-secondary">← Retour à la liste</a>
+</div>
+
+<div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+
+<div class="card" *ngIf="!notFound">
+  <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="cin">CIN</label>
+      <input id="cin" type="text" class="form-control" formControlName="cin">
+      <div class="error-text" *ngIf="patientForm.get('cin')?.touched && patientForm.get('cin')?.invalid">
+        CIN requis (min 4 caractères).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="fname">Prénom</label>
+      <input id="fname" type="text" class="form-control" formControlName="fname">
+      <div class="error-text" *ngIf="patientForm.get('fname')?.touched && patientForm.get('fname')?.invalid">
+        Prénom requis (min 2 caractères).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="lname">Nom</label>
+      <input id="lname" type="text" class="form-control" formControlName="lname">
+      <div class="error-text" *ngIf="patientForm.get('lname')?.touched && patientForm.get('lname')?.invalid">
+        Nom requis (min 2 caractères).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dateNaissance">Date de naissance</label>
+      <input id="dateNaissance" type="date" class="form-control" formControlName="dateNaissance">
+    </div>
+
+    <div class="form-group">
+      <label for="username">Nom d'utilisateur</label>
+      <input id="username" type="text" class="form-control" formControlName="username">
+      <div class="error-text" *ngIf="patientForm.get('username')?.touched && patientForm.get('username')?.invalid">
+        Nom d'utilisateur requis (min 3 caractères).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="pwd">Mot de passe</label>
+      <input id="pwd" type="password" class="form-control" formControlName="pwd">
+      <div class="error-text" *ngIf="patientForm.get('pwd')?.touched && patientForm.get('pwd')?.invalid">
+        Mot de passe requis (min 6 caractères).
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        {{ loading ? 'Enregistrement...' : (isEditMode ? 'Enregistrer les modifications' : 'Ajouter le patient') }}
+      </button>
+      <a routerLink="/patients" class="btn btn-secondary">Annuler</a>
+    </div>
+  </form>
+</div>

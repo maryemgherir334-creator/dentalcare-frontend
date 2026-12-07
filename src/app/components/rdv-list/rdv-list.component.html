@@ -1,0 +1,29 @@
+<div class="page-header">
+  <h2>📅 Liste des Rendez-vous ({{ filteredRdvs.length }})</h2>
+  <a routerLink="/rdv/add" class="btn btn-primary">+ Prendre un RDV</a>
+</div>
+
+<div class="card">
+  <input
+    type="text"
+    class="form-control"
+    [(ngModel)]="searchTerm"
+    placeholder="Rechercher par patient, médecin, motif ou statut..."
+  >
+</div>
+
+<div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+<div *ngIf="successMessage" class="alert-success">{{ successMessage }}</div>
+
+<div *ngIf="loading" class="card">Chargement des rendez-vous...</div>
+
+<div *ngIf="!loading && filteredRdvs.length === 0" class="card empty-state">
+  Aucun rendez-vous trouvé.
+</div>
+
+<app-rdv-card
+  *ngFor="let item of filteredRdvs"
+  [rdv]="item"
+  (statusChange)="onStatusChange($event)"
+  (deleteRdv)="onDeleteRdv($event)"
+></app-rdv-card>

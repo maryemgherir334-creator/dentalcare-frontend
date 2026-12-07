@@ -1,0 +1,38 @@
+<div class="card" style="max-width: 440px; margin: 32px auto;">
+  <h2 style="margin-top: 0; color: #1565c0;">Bienvenue sur DentalCare</h2>
+  <p style="color: #64748b; margin-top: 0;">Connectez-vous à votre compte</p>
+
+  <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="username">Nom d'utilisateur</label>
+      <input id="username" type="text" class="form-control" formControlName="username" placeholder="ex: admin ou maryem">
+      <div class="error-text" *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.invalid">
+        Nom d'utilisateur requis (min 3 caractères).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="pwd">Mot de passe</label>
+      <input id="pwd" type="password" class="form-control" formControlName="pwd" placeholder="******">
+      <div class="error-text" *ngIf="loginForm.get('pwd')?.touched && loginForm.get('pwd')?.invalid">
+        Mot de passe requis (min 4 caractères).
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="loading" style="width: 100%;">
+      {{ loading ? 'Connexion...' : 'Se connecter' }}
+    </button>
+  </form>
+
+  <p style="text-align: center; margin-top: 16px; font-size: 14px;">
+    Pas encore de compte ? <a routerLink="/signup">Créer un compte</a>
+  </p>
+
+  <div style="background: #f8fafc; padding: 10px; border-radius: 6px; font-size: 12px; color: #475569;">
+    <strong>Comptes de démo :</strong><br>
+    Admin : <code>admin</code> / <code>admin123</code><br>
+    Patients : <code>youssef</code>, <code>maryem</code>, <code>mekki</code>, <code>cherifa</code>, <code>koussay</code> / <code>patient123</code>
+  </div>
+</div>

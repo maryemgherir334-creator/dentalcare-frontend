@@ -1,0 +1,31 @@
+<div class="page-header">
+  <h2>Détails du Rendez-vous</h2>
+  <a routerLink="/rdv" class="btn btn-secondary">← Retour</a>
+</div>
+
+<div *ngIf="loading" class="card">Chargement...</div>
+<div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+
+<div *ngIf="!loading && rdv" class="card">
+  <p><strong>ID :</strong> #{{ rdv.id }}</p>
+  <p><strong>Patient :</strong> {{ rdv.patientUsername | uppercase }}</p>
+  <p><strong>Médecin :</strong> {{ rdv.medecin }}</p>
+  <p><strong>Date :</strong> {{ rdv.date }}</p>
+  <p><strong>Heure :</strong> {{ rdv.heure }}</p>
+  <p><strong>Motif :</strong> {{ rdv.motif }}</p>
+  <p>
+    <strong>Statut :</strong>
+    <span class="badge" [ngClass]="{
+      'badge-confirme': rdv.statut === 'Confirmé',
+      'badge-annule': rdv.statut === 'Annulé',
+      'badge-attente': rdv.statut === 'En attente'
+    }">
+      {{ rdv.statut | statutBadge }}
+    </span>
+  </p>
+
+  <div class="actions-row">
+    <a [routerLink]="['/rdv/edit', rdv.id]" class="btn btn-primary">Modifier</a>
+    <button class="btn btn-danger" (click)="supprimer()">Supprimer</button>
+  </div>
+</div>

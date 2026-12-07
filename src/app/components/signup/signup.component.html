@@ -1,0 +1,67 @@
+<div class="card" style="max-width: 480px; margin: 24px auto;">
+  <h2 style="margin-top: 0; color: #1565c0;">Créer un compte</h2>
+
+  <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+
+  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="cin">CIN</label>
+      <input id="cin" type="text" class="form-control" formControlName="cin" placeholder="ex: 12345678">
+      <div class="error-text" *ngIf="signupForm.get('cin')?.touched && signupForm.get('cin')?.invalid">
+        Le CIN est obligatoire (min 4 caractères).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="fname">Prénom</label>
+      <input id="fname" type="text" class="form-control" formControlName="fname">
+      <div class="error-text" *ngIf="signupForm.get('fname')?.touched && signupForm.get('fname')?.invalid">
+        Le prénom est obligatoire (min 2 caractères).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="lname">Nom</label>
+      <input id="lname" type="text" class="form-control" formControlName="lname">
+      <div class="error-text" *ngIf="signupForm.get('lname')?.touched && signupForm.get('lname')?.invalid">
+        Le nom est obligatoire (min 2 caractères).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dateNaissance">Date de naissance</label>
+      <input id="dateNaissance" type="date" class="form-control" formControlName="dateNaissance">
+    </div>
+
+    <div class="form-group">
+      <label for="username">Nom d'utilisateur</label>
+      <input id="username" type="text" class="form-control" formControlName="username">
+      <div class="error-text" *ngIf="signupForm.get('username')?.touched && signupForm.get('username')?.invalid">
+        Nom d'utilisateur requis (min 3 caractères).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="pwd">Mot de passe</label>
+      <input id="pwd" type="password" class="form-control" formControlName="pwd">
+      <div class="error-text" *ngIf="signupForm.get('pwd')?.touched && signupForm.get('pwd')?.invalid">
+        Mot de passe requis (min 6 caractères).
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="role">Rôle</label>
+      <select id="role" class="form-control" formControlName="role">
+        <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="loading" style="width: 100%;">
+      {{ loading ? 'Inscription...' : 'S’inscrire' }}
+    </button>
+  </form>
+
+  <p style="text-align: center; margin-top: 14px; font-size: 14px;">
+    Déjà inscrit ? <a routerLink="/login">Se connecter</a>
+  </p>
+</div>
