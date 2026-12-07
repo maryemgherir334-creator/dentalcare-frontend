@@ -24,11 +24,11 @@ export class SignupComponent {
     private router: Router
   ) {
     this.signupForm = this.fb.group({
-      cin: ['', [Validators.required, Validators.minLength(4)]],
-      fname: ['', [Validators.required, Validators.minLength(2)]],
-      lname: ['', [Validators.required, Validators.minLength(2)]],
-      username: ['', [Validators.required, Validators.minLength(3)]],
-      pwd: ['', [Validators.required, Validators.minLength(6)]],
+      cin: ['', [Validators.required, Validators.minLength(4), Validators.pattern(/\S/)]],
+      fname: ['', [Validators.required, Validators.minLength(2), Validators.pattern(/\S/)]],
+      lname: ['', [Validators.required, Validators.minLength(2), Validators.pattern(/\S/)]],
+      username: ['', [Validators.required, Validators.minLength(3), Validators.pattern(/\S/)]],
+      pwd: ['', [Validators.required, Validators.minLength(6), Validators.pattern(/\S/)]],
       dateNaissance: [''],
       role: ['Patient', Validators.required]
     });
@@ -42,7 +42,16 @@ export class SignupComponent {
     this.loading = true;
     this.errorMessage = '';
 
-    this.authService.signup(this.signupForm.value).subscribe({
+    const raw = this.signupForm.value;
+    const payload = {
+      ...raw,
+      cin: (raw.cin || '').trim(),
+      fname: (raw.fname || '').trim(),
+      lname: (raw.lname || '').trim(),
+      username: (raw.username || '').trim()
+    };
+
+    this.authService.signup(payload).subscribe({
       next: () => {
         this.loading = false;
         this.router.navigate(['/login']);

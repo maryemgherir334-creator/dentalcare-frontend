@@ -1,6 +1,6 @@
 <div class="page-header">
-  <h2>{{ isEditMode ? '✏️ Modifier le Rendez-vous' : '📅 Prendre un Rendez-vous' }}</h2>
-  <a routerLink="/rdv" class="btn btn-secondary">← Retour à la liste</a>
+  <h2>{{ isEditMode ? 'Modifier le Rendez-vous' : 'Prendre un Rendez-vous' }}</h2>
+  <a routerLink="/rdv" class="btn btn-secondary">Retour à la liste</a>
 </div>
 
 <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>

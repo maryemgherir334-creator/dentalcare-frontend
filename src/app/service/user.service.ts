@@ -18,7 +18,7 @@ export class UserService {
   }
 
   getByCin(cin: string): Observable<User> {
-    return this.http.get<User>(`${this.apiUrl}/${cin}`);
+    return this.http.get<User>(`${this.apiUrl}/${encodeURIComponent(cin)}`);
   }
 
   create(user: User): Observable<User> {
@@ -26,10 +26,10 @@ export class UserService {
   }
 
   update(cin: string, user: User): Observable<User> {
-    return this.http.put<User>(`${this.apiUrl}/${cin}`, user);
+    return this.http.put<User>(`${this.apiUrl}/${encodeURIComponent(cin)}`, user);
   }
 
   delete(cin: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${cin}`);
+    return this.http.delete<void>(`${this.apiUrl}/${encodeURIComponent(cin)}`);
   }
 }

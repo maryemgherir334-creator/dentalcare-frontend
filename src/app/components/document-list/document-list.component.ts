@@ -27,9 +27,10 @@ export class DocumentListComponent implements OnInit {
     private authService: AuthService
   ) {
     const currentUser = this.authService.getCurrentUser();
+    const defaultUsername = currentUser?.role === 'Patient' ? currentUser.username : '';
     this.docForm = this.fb.group({
-      patientUsername: [currentUser?.username || 'maryem', [Validators.required, Validators.minLength(3)]],
-      nomFichier: ['', [Validators.required, Validators.minLength(3)]],
+      patientUsername: [defaultUsername, [Validators.required, Validators.minLength(3), Validators.pattern(/\S/)]],
+      nomFichier: ['', [Validators.required, Validators.minLength(3), Validators.pattern(/\S/)]],
       typeDoc: [this.typesDocuments[0], Validators.required],
       chemin: ['']
     });
@@ -68,7 +69,7 @@ export class DocumentListComponent implements OnInit {
     }
   }
 
-  onSubmit(): void {
+  onSubmit(fileInput?: HTMLInputElement): void {
     if (this.docForm.invalid) {
       this.docForm.markAllAsTouched();
       return;
@@ -76,11 +77,23 @@ export class DocumentListComponent implements OnInit {
 
     this.errorMessage = '';
     this.successMessage = '';
-    this.documentService.create(this.docForm.value).subscribe({
+    const formVal = this.docForm.value;
+    const payload: DocumentMedical = {
+      ...formVal,
+      patientUsername: (formVal.patientUsername || '').trim(),
+      nomFichier: (formVal.nomFichier || '').trim()
+    };
+
+    this.documentService.create(payload).subscribe({
       next: (created) => {
         this.documents = [created, ...this.documents];
         this.successMessage = 'Document ajouté avec succès.';
         this.docForm.patchValue({ nomFichier: '', chemin: '' });
+        this.docForm.get('nomFichier')?.markAsUntouched();
+        this.docForm.get('nomFichier')?.markAsPristine();
+        if (fileInput) {
+          fileInput.value = '';
+        }
       },
       error: (err) => {
         this.errorMessage = formatHttpError(err, "Erreur lors de l'ajout du document.");

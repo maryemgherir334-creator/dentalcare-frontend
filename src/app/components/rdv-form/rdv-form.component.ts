@@ -33,14 +33,15 @@ export class RdvFormComponent implements OnInit {
     private router: Router
   ) {
     const currentUser = this.authService.getCurrentUser();
+    const defaultUsername = currentUser?.role === 'Patient' ? currentUser.username : '';
     const todayIso = new Date().toISOString().split('T')[0];
 
     this.rdvForm = this.fb.group({
-      patientUsername: [currentUser?.username || 'maryem', [Validators.required, Validators.minLength(3)]],
+      patientUsername: [defaultUsername, [Validators.required, Validators.minLength(3), Validators.pattern(/\S/)]],
       medecin: [this.medecins[0], Validators.required],
       date: [todayIso, Validators.required],
       heure: [this.heures[0], Validators.required],
-      motif: ['', [Validators.required, Validators.minLength(3)]],
+      motif: ['', [Validators.required, Validators.minLength(3), Validators.pattern(/\S/)]],
       statut: ['En attente', Validators.required]
     });
   }
@@ -74,7 +75,12 @@ export class RdvFormComponent implements OnInit {
 
     this.loading = true;
     this.errorMessage = '';
-    const payload = this.rdvForm.value;
+    const raw = this.rdvForm.value;
+    const payload = {
+      ...raw,
+      patientUsername: (raw.patientUsername || '').trim(),
+      motif: (raw.motif || '').trim()
+    };
 
     const request$ = this.isEditMode && this.rdvId !== undefined
       ? this.rdvService.update(this.rdvId, payload)

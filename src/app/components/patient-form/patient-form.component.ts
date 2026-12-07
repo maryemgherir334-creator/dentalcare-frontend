@@ -26,11 +26,11 @@ export class PatientFormComponent implements OnInit {
     private router: Router
   ) {
     this.patientForm = this.fb.group({
-      cin: ['', [Validators.required, Validators.minLength(4)]],
-      fname: ['', [Validators.required, Validators.minLength(2)]],
-      lname: ['', [Validators.required, Validators.minLength(2)]],
-      username: ['', [Validators.required, Validators.minLength(3)]],
-      pwd: ['', [Validators.required, Validators.minLength(6)]],
+      cin: ['', [Validators.required, Validators.minLength(4), Validators.pattern(/\S/)]],
+      fname: ['', [Validators.required, Validators.minLength(2), Validators.pattern(/\S/)]],
+      lname: ['', [Validators.required, Validators.minLength(2), Validators.pattern(/\S/)]],
+      username: ['', [Validators.required, Validators.minLength(3), Validators.pattern(/\S/)]],
+      pwd: ['', [Validators.required, Validators.minLength(6), Validators.pattern(/\S/)]],
       dateNaissance: [''],
       role: ['Patient']
     });
@@ -66,8 +66,15 @@ export class PatientFormComponent implements OnInit {
 
     this.loading = true;
     this.errorMessage = '';
-    const payload = this.patientForm.getRawValue();
-    payload.role = 'Patient';
+    const raw = this.patientForm.getRawValue();
+    const payload = {
+      ...raw,
+      cin: (raw.cin || '').trim(),
+      fname: (raw.fname || '').trim(),
+      lname: (raw.lname || '').trim(),
+      username: (raw.username || '').trim(),
+      role: 'Patient'
+    };
 
     const request$ = this.isEditMode
       ? this.userService.update(this.cinParam, payload)

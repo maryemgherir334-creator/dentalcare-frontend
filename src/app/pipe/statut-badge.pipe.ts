@@ -8,12 +8,12 @@ export class StatutBadgePipe implements PipeTransform {
   transform(statut: string | undefined): string {
     switch (statut) {
       case 'Confirmé':
-        return '✓ Confirmé';
+        return 'Confirmé';
       case 'Annulé':
-        return '✗ Annulé';
+        return 'Annulé';
       case 'En attente':
       default:
-        return '⏳ En attente';
+        return 'En attente';
     }
   }
 }
